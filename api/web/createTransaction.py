@@ -38,6 +38,6 @@ def create(
     return{
         "success" : True,
         "status_code": status.HTTP_201_CREATED,
-        "message" : "Product created succesfully",
+        "message" : "Transaction Created Succecfully",
         "data" : create_transaction
     }

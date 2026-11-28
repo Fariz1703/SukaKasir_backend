@@ -42,19 +42,15 @@ def create_transaction_item_out(
 
     
 
-    new_product_quantity =Product(stock=product.stock - transaction_item_data.quantity)
+    new_stock = product.stock - transaction_item_data.quantity
 
-    if new_product_quantity.stock < 0:
+    if new_stock < 0:
         raise AppException(
             status_code=status.HTTP_400_BAD_REQUEST,
             message=f"Product with id {product.id} has insufficient stock"
         )
 
-    update_product(
-        db,
-        product.id,
-        product_data=new_product_quantity
-    )
+    product.stock -= transaction_item_data.quantity
 
     try:
         transaction_item_repository.create(db, transaction_item)
@@ -106,7 +102,6 @@ def create_transaction_item_in(
         product.id,
         product_data=new_product_quantity
     )
-
 
     transaction_item = TransactionItem(
         product_id=product_supplier.product_id,

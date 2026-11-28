@@ -40,8 +40,6 @@ def create_transaction_item_out(
         quantity=transaction_item_data.quantity,
     )
 
-    
-
     new_stock = product.stock - transaction_item_data.quantity
 
     if new_stock < 0:
@@ -53,10 +51,18 @@ def create_transaction_item_out(
     product.stock -= transaction_item_data.quantity
 
     try:
-        transaction_item_repository.create(db, transaction_item)
-        db.commit()
-        db.refresh(transaction_item)
-        return transaction_item
+            transaction_item_repository.create(db, transaction_item)
+
+
+            db.commit()
+
+
+            db.refresh(product)
+
+
+            db.refresh(transaction_item)
+
+            return transaction_item
     except Exception as exc:
         db.rollback()
 

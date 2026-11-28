@@ -195,19 +195,25 @@ def update_product(
         db.refresh(product)
 
         image_url=get_image_url(product.image_key)
+        unit = unit_repository.get_unit_by_id(db, product.unit_id)
+        category = category_repository.get_category_by_id(db, product.category_id)
+
 
         product_response = ProductResponse(
-            id=product.id,
-            name=product.name,
-            category_id=product.category_id,
-            unit_id=product.unit_id,
-            sku=product.sku,
-            unit_size=product.unit_size,
-            sell_price=product.sell_price,
-            stock=product.stock,
-            created_at=product.created_at,
-            updated_at=product.updated_at,
-            image_url=image_url,
+                id=product.id,
+                name=product.name,
+                category_id=product.category_id,
+                category_name=category.name,
+                unit_id=product.unit_id,
+                unit_name=unit.name,
+                sku=product.sku,
+                image_key=product.image_key,
+                unit_size=product.unit_size,
+                sell_price=product.sell_price,
+                stock=product.stock,
+                created_at=product.created_at,
+                updated_at=product.updated_at,
+                image_url=image_url,
         )
 
         return product_response

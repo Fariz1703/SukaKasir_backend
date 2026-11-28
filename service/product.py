@@ -141,7 +141,7 @@ def get_products(
             id=product.id,
             name=product.name,
             category_id=product.category_id,
-            category_name=category,
+            category_name=category.name,
             unit_id=product.unit_id,
             unit_name=unit.name,
             sku=product.sku,

@@ -3,6 +3,7 @@ from fastapi import status
 
 from core.exception import AppException
 from repository import product as product_repository
+from repository import unit as unit_repository
 from models.product import Product
 from schemas.common.product import ProductCreate, ProductUpdate,ProductResponse
 from core.storage import get_image_url
@@ -126,16 +127,19 @@ def get_products(
 ) -> list[ProductResponse]:
 
     Products= product_repository.get_products(db)
+
     product_data=[]
 
     for product in Products:
         image_url=get_image_url(product.image_key)
+        unit = unit_repository.get_unit_by_id(db, product.unit_id)
 
         product_response = ProductResponse(
             id=product.id,
             name=product.name,
             category_id=product.category_id,
             unit_id=product.unit_id,
+            unit_name=unit.name,
             sku=product.sku,
             unit_size=product.unit_size,
             sell_price=product.sell_price,

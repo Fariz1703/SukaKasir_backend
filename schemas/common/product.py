@@ -16,6 +16,7 @@ class ProductCreate(ProductBase):
 class ProductResponse(ProductBase):
     id : int
     stock : int
+    category_name:str
     unit_name:str
     created_at:datetime
     updated_at:datetime

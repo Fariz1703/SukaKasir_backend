@@ -19,7 +19,7 @@ def CreateCreateTransaction(
 
     
 
-    payload = TransactionCreate(transaction_type_id=transcation_data.transaction_type_id)
+    payload = TransactionCreate(transaction_type_id=transcation_data.transaction_type_id,total_payment=transcation_data.total_Payment)
 
     
     TransactionNumber = create_transaction(

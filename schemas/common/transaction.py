@@ -3,6 +3,7 @@ from datetime import datetime
 
 class TransactionBase(BaseModel):
     transaction_type_id : int
+    total_payment : int
 
 class TransactionCreate(TransactionBase):
     pass

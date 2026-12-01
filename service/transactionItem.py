@@ -101,7 +101,7 @@ def create_transaction_item_in(
             message="Quantity must be greater than zero"
         )
 
-    new_product_quantity =Product(stock=product.stock + transaction_item_data.quantity)
+    new_product_quantity = Product(stock=product.stock + transaction_item_data.quantity)
 
     update_product(
         db,

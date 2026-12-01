@@ -18,6 +18,10 @@ class Transaction(Base):
        ForeignKey("transaction_type.id")
     )
 
+    total_payment : Mapped[int] = mapped_column(
+        nullable= False
+    )
+
     created_at: Mapped[datetime] = mapped_column(
         DateTime,
         server_default=func.now()

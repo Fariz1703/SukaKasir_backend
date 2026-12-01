@@ -17,6 +17,7 @@ def create_transaction(
 
     transaction = Transaction(
         transaction_type_id=Transaction_data.transaction_type_id,
+        total_payment=Transaction_data.total_payment
     )
 
     try:

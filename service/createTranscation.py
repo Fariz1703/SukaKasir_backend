@@ -17,7 +17,6 @@ def CreateCreateTransaction(
     transcation_data: CreateTransactionCreate
 ) -> CreateTransactionResponse:
 
-    
 
     payload = TransactionCreate(transaction_type_id=transcation_data.transaction_type_id,total_payment=transcation_data.total_Payment)
 

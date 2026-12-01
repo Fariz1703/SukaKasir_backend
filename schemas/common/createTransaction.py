@@ -6,7 +6,6 @@ class CreateTransactionItem(BaseModel):
     supplier_id: int | None = None
     product_id: int | None = None
     buy_price: int | None = None
-    total_Payment:int
 
 
 class CreateTransactionCreate(BaseModel):

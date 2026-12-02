@@ -23,6 +23,7 @@ from api.web.transactionItem import router as web_transaction_item_router
 from api.web.productSupplier import router as web_product_supplier_router
 from api.web.supplier import router as web_supplier_router
 from api.web.createTransaction import router as web_create_transaction_router
+from api.web.getTransactionNote import router as web_get_transaction_router
 
 #mobile route
 from api.mobile.V1.createTransaction import router as mobile_create_transaction_router
@@ -53,6 +54,7 @@ app_web.include_router(web_transaction_item_router)
 app_web.include_router(web_product_supplier_router)
 app_web.include_router(web_supplier_router)
 app_web.include_router(web_create_transaction_router)
+app_web.include_router(web_get_transaction_router)
 
 #Mobile Route
 app_mobile.include_router(mobile_create_transaction_router)

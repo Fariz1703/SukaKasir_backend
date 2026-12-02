@@ -1,7 +1,6 @@
 from pydantic import BaseModel, ConfigDict 
 
 class TransactionItemBase(BaseModel):
-    
     transaction_id: int
     quantity: int
 

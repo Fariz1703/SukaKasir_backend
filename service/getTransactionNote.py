@@ -6,6 +6,7 @@ from schemas.common.getTransactionNote import GetTransactionNoteResponse,getTran
 
 from service.transaction import get_transactions
 from service.transactionItem import get_transaction_items
+from service.product import get_product
 
 
 from collections import defaultdict
@@ -19,6 +20,7 @@ def getTransactionNote(db: Session) -> GetTransactionNoteResponse:
     for item_payload in items_payload:
         items_by_transaction[item_payload.transaction_id].append(
             getTransactionItem(
+                product_name=get_product(db, item_payload.product_id).name,
                 quantity=item_payload.quantity,
                 product_id=item_payload.product_id,
                 sell_price=item_payload.unit_price,

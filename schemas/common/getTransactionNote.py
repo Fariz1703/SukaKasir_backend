@@ -7,6 +7,7 @@ class getTransactionItem(BaseModel):
     quantity: int
     supplier_id: int | None = None
     product_id: int | None = None
+    product_name: str | None = None
     sell_price: int | None = None
 
 class GetTransactionNote(BaseModel):

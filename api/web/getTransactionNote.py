@@ -13,8 +13,8 @@ from service.getTransactionNote import (
 )
 
 router = APIRouter(
-    prefix="/api/get_transactions",
-    tags=["get_transactions Web"]
+    prefix="/api/get_note_transactions",
+    tags=["get_note_transactions Web"]
 )
 
 @router.get(

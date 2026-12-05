@@ -46,11 +46,16 @@ def create_product(
 
         image_url=get_image_url(product.image_key)
 
+        unit_data=unit_repository.get_unit_by_id(db, product.unit_id)
+        category_data=category_repository.get_category_by_id(db, product.category_id)
+
         product_response = ProductResponse(
             id=product.id,
             name=product.name,
             category_id=product.category_id,
+            category_name=category_data.name,
             unit_id=product.unit_id,
+            unit_name=unit_data.name,
             sku=product.sku,
             unit_size=product.unit_size,
             sell_price=product.sell_price,
@@ -248,5 +253,5 @@ def delete_product(
 
         raise AppException(
             status_code=500,
-            message="Failed to create product"
+            message="Failed to delete product"
         ) from exc

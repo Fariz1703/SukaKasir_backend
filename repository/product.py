@@ -32,6 +32,7 @@ def get_some_products(
 def delete_product(
     db: Session,
     product: Product,
-) -> None:
+) -> Product:
     db.delete(product)
     db.flush()
+    return product
